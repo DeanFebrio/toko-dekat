@@ -1,0 +1,65 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import { Icon } from "./icon";
+
+export type NavItem = {
+  href: string;
+  label: string;
+  icon: string;
+  planned?: boolean;
+};
+
+export function SiteNav({
+  items,
+  admin = false,
+}: {
+  items: NavItem[];
+  admin?: boolean;
+}) {
+  const pathname = usePathname();
+
+  return (
+    <nav
+      aria-label={admin ? "Navigasi admin" : "Navigasi utama"}
+      className={admin ? "grid gap-1" : "grid grid-cols-4 gap-1 md:flex"}
+    >
+      {items.map(({ href, label, icon, planned }) => {
+        const active =
+          pathname === href ||
+          (href !== "/" && pathname.startsWith(`${href}/`));
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "flex min-h-12 items-center gap-1 rounded-control px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:bg-border md:flex-row md:gap-2 md:px-3",
+              admin
+                ? "gap-3 px-3 text-sm"
+                : "flex-col justify-center text-center",
+              active && "bg-accent text-map hover:bg-accent hover:text-map",
+            )}
+          >
+            <Icon name={icon} />
+            <span className="min-w-0">
+              {label}
+              {planned && (
+                <span
+                  className={cn(
+                    "block text-[10px] leading-3 font-medium",
+                    admin && "text-muted-foreground",
+                  )}
+                >
+                  Disiapkan
+                </span>
+              )}
+            </span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
