@@ -19,7 +19,7 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-border bg-background">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 md:px-6 md:py-3">
           <Link
             href="/"
             className="flex min-h-11 items-center gap-2 text-lg font-bold tracking-tight"
@@ -41,7 +41,7 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
       <main
         id="konten"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl px-4 pt-4 pb-28 md:px-6 md:pt-6 md:pb-12"
+        className="mx-auto w-full max-w-6xl px-4 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-6 md:pt-6 md:pb-12"
       >
         {children}
       </main>

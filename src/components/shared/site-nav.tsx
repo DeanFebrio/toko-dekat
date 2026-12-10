@@ -40,16 +40,21 @@ export function SiteNav({
               admin
                 ? "gap-3 px-3 text-sm"
                 : "flex-col justify-center text-center",
-              active && "bg-accent text-map hover:bg-accent hover:text-map",
+              active &&
+                "bg-accent font-bold text-map hover:bg-accent hover:text-map",
             )}
           >
             <Icon name={icon} />
             <span className="min-w-0">
-              {label}
+              <span
+                className={active ? "underline underline-offset-4" : undefined}
+              >
+                {label}
+              </span>
               {planned && (
                 <span
                   className={cn(
-                    "block text-[10px] leading-3 font-medium",
+                    "block text-[11px] leading-4 font-medium",
                     admin && "text-muted-foreground",
                   )}
                 >

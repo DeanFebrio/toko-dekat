@@ -31,7 +31,7 @@ export function PickupPreview({
       ref={dialog}
       onClose={onClose}
       aria-labelledby="pickup-preview-title"
-      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-card border border-border bg-card p-6 text-foreground backdrop:bg-foreground/40"
+      className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-admin border border-border bg-card p-6 text-foreground backdrop:bg-foreground/40"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1">

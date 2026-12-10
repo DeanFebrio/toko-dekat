@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -15,7 +14,7 @@ import {
 import { Icon } from "@/components/shared/icon";
 import { rupiah } from "@/components/shared/rupiah";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableCell, TableHead, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -35,26 +34,15 @@ const statusColors: Record<OrderStatus, string> = {
   Selesai: "bg-muted text-muted-foreground",
 };
 
-function detailsHref(code: string) {
-  return `/admin/pesanan/${encodeURIComponent(code)}`;
-}
-
 const columns: ColumnDef<Order>[] = [
   {
     accessorKey: "code",
     header: "Kode",
-    cell: ({ row }) => (
-      <Link
-        href={detailsHref(row.original.code)}
-        className="inline-flex min-h-11 items-center font-semibold hover:text-map hover:underline"
-      >
-        {row.original.code}
-      </Link>
-    ),
   },
   {
     accessorKey: "time",
     header: "Waktu",
+    sortDescFirst: true,
     cell: ({ row }) => `${row.original.time} WIB`,
   },
   {
@@ -99,11 +87,17 @@ export function OrderQueue({
   });
   const [search, setSearch] = useState(initialSearch);
   const [status, setStatus] = useState(initialStatus);
-  const [sorting, setSorting] = useState<SortingState>([]);
+  const [sorting, setSorting] = useState<SortingState>([
+    { id: "time", desc: true },
+  ]);
   const [notice, setNotice] = useState("");
   const [pickupCode, setPickupCode] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const detailDialog = useRef<HTMLDialogElement>(null);
+  const [detail, setDetail] = useState<Order | null>(null);
+  const detailTrigger = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const tableRegion = useRef<HTMLDivElement>(null);
   const pickupTrigger = useRef<HTMLButtonElement>(null);
   const nextPickup = orders.find((order) => order.status === "Siap diambil");
@@ -113,6 +107,12 @@ export function OrderQueue({
     setPickupCode(code);
     setFeedback(null);
     dialog.current?.showModal();
+  }
+
+  function openDetail(order: Order, trigger: HTMLButtonElement) {
+    detailTrigger.current = trigger;
+    setDetail(order);
+    detailDialog.current?.showModal();
   }
 
   function updateStatus(
@@ -141,17 +141,20 @@ export function OrderQueue({
     id: "actions",
     header: "Aksi berikutnya",
     cell: ({ row }) => {
-      const { code, status } = row.original;
-      if (status === "Selesai")
+      const order = row.original;
+      const { code, status: orderStatus } = order;
+      if (orderStatus === "Selesai")
         return (
-          <Link
-            href={detailsHref(code)}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+          <Button
+            variant="outline"
+            size="sm"
+            aria-label={`Lihat detail ${code}`}
+            onClick={(event) => openDetail(order, event.currentTarget)}
           >
             Lihat detail
-          </Link>
+          </Button>
         );
-      if (status === "Siap diambil")
+      if (orderStatus === "Siap diambil")
         return (
           <Button
             variant="map"
@@ -162,17 +165,16 @@ export function OrderQueue({
             Validasi QR
           </Button>
         );
-      const preparing = status === "Perlu disiapkan";
+      const preparing = orderStatus === "Perlu disiapkan";
+      const nextStatus = preparing ? "Sedang disiapkan" : "Siap diambil";
       return (
         <Button
           size="sm"
-          onClick={() =>
-            updateStatus(
-              code,
-              status,
-              preparing ? "Sedang disiapkan" : "Siap diambil",
-            )
-          }
+          onClick={() => {
+            if (updateStatus(code, orderStatus, nextStatus) && status) {
+              searchInput.current?.focus();
+            }
+          }}
         >
           {preparing ? "Mulai siapkan" : "Tandai siap diambil"}
         </Button>
@@ -187,6 +189,7 @@ export function OrderQueue({
     columns: [...columns, actions],
     getRowId: (row) => row.code,
     autoResetPageIndex: false,
+    enableSortingRemoval: false,
     state: {
       globalFilter: orderSearch.parse(search),
       columnFilters: status ? [{ id: "status", value: status }] : [],
@@ -208,7 +211,7 @@ export function OrderQueue({
             Antrean pesanan
           </h1>
           <p className="text-sm text-muted-foreground">
-            Pantau pesanan masuk dan coba perubahan status persiapan.
+            Siapkan pesanan dan validasi QR saat pembeli datang.
           </p>
         </div>
         <Button
@@ -218,17 +221,18 @@ export function OrderQueue({
             nextPickup && openPickup(nextPickup.code, event.currentTarget)
           }
         >
-          <Icon name="qr_code_scanner" className="text-[20px]!" /> Validasi QR
+          <Icon name="qr_code_scanner" className="text-[20px]!" />
+          {nextPickup ? `Validasi QR ${nextPickup.code}` : "Validasi QR"}
         </Button>
       </div>
-      <p className="-mb-2 w-fit rounded-chip bg-warning px-3 py-2 text-xs font-semibold text-warning-ink">
+      <p className="-mb-3 text-xs text-muted-foreground">
         Pratinjau lokal · Data contoh. Perubahan tidak disimpan.
       </p>
       <section
         aria-label="Daftar antrean pesanan"
         className="grid min-w-0 gap-4 rounded-admin border border-border bg-card p-4"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-3 border-b border-border pb-3">
           <div className="max-w-xs min-w-0 flex-1 basis-64">
             <label
               htmlFor="order-search"
@@ -238,11 +242,15 @@ export function OrderQueue({
             </label>
             <Input
               id="order-search"
+              ref={searchInput}
               type="search"
               maxLength={40}
               placeholder="Contoh: TD-1024"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setNotice("");
+              }}
               className="bg-background"
             />
           </div>
@@ -255,7 +263,10 @@ export function OrderQueue({
               variant="filter"
               size="sm"
               aria-pressed={!status}
-              onClick={() => setStatus(undefined)}
+              onClick={() => {
+                setStatus(undefined);
+                setNotice("");
+              }}
             >
               Semua
             </Button>
@@ -265,15 +276,23 @@ export function OrderQueue({
                 variant="filter"
                 size="sm"
                 aria-pressed={status === value}
-                onClick={() => setStatus(value)}
+                onClick={() => {
+                  setStatus(value);
+                  setNotice("");
+                }}
               >
                 {value}
               </Button>
             ))}
           </div>
         </div>
-        <p role="status" className="sr-only">
-          {notice} {rows.length} pesanan ditampilkan.
+        <p role="status" className="text-xs text-muted-foreground">
+          {notice && (
+            <span className="mr-2 font-semibold text-success-ink">
+              {notice}
+            </span>
+          )}
+          {rows.length} pesanan ditampilkan
         </p>
         <div
           ref={tableRegion}
@@ -282,7 +301,7 @@ export function OrderQueue({
           role="region"
           aria-label="Tabel pesanan"
         >
-          <Table className="min-w-[720px] tabular-nums">
+          <Table className="min-w-[640px] tabular-nums">
             <thead>
               {table.getHeaderGroups().map((group) => (
                 <TableRow key={group.id}>
@@ -303,7 +322,11 @@ export function OrderQueue({
                         }
                         className={cn(
                           time && "py-0",
-                          header.column.id === "actions" && "text-right",
+                          header.column.id === "total" && "text-right",
+                          header.column.id === "status" &&
+                            "w-1 whitespace-nowrap",
+                          header.column.id === "actions" &&
+                            "w-1 text-right whitespace-nowrap",
                         )}
                       >
                         {time ? (
@@ -347,13 +370,31 @@ export function OrderQueue({
                     <TableCell
                       key={cell.id}
                       className={cn(
-                        "first:py-1",
-                        cell.column.id === "actions" && "text-right",
+                        "py-2",
+                        cell.column.id === "total" &&
+                          "text-right whitespace-nowrap",
+                        cell.column.id === "status" && "whitespace-nowrap",
+                        cell.column.id === "actions" &&
+                          "text-right whitespace-nowrap",
                       )}
                     >
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
+                      {cell.column.id === "code" ? (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="-ml-2 border-transparent bg-transparent px-2 hover:underline"
+                          aria-label={`Detail pesanan ${row.original.code}`}
+                          onClick={(event) =>
+                            openDetail(row.original, event.currentTarget)
+                          }
+                        >
+                          {row.original.code}
+                        </Button>
+                      ) : (
+                        flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )
                       )}
                     </TableCell>
                   ))}
@@ -368,7 +409,11 @@ export function OrderQueue({
               name="search_off"
               className="text-[32px]! text-muted-foreground"
             />
-            <p className="font-semibold">Pesanan tidak ditemukan</p>
+            <p className="font-semibold">
+              {notice
+                ? "Tidak ada pesanan lain dalam filter ini"
+                : "Pesanan tidak ditemukan"}
+            </p>
             <p className="text-xs text-muted-foreground">
               Periksa kode pesanan atau ubah filter status.
             </p>
@@ -378,6 +423,8 @@ export function OrderQueue({
               onClick={() => {
                 setSearch("");
                 setStatus(undefined);
+                setNotice("");
+                searchInput.current?.focus();
               }}
             >
               Hapus filter
@@ -385,6 +432,40 @@ export function OrderQueue({
           </div>
         )}
       </section>
+      <dialog
+        ref={detailDialog}
+        onClose={() => detailTrigger.current?.focus()}
+        aria-labelledby="preview-order-title"
+        className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md overflow-auto rounded-admin border border-border bg-card p-6 text-foreground backdrop:bg-foreground/40"
+      >
+        <h2 id="preview-order-title" className="text-lg font-bold">
+          Pesanan {detail?.code}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Ringkasan data contoh
+        </p>
+        {detail && (
+          <dl className="my-4 grid grid-cols-[1fr_auto] items-center gap-3 border-y border-border py-4 text-sm tabular-nums">
+            <dt>Waktu</dt>
+            <dd className="text-right">{detail.time} WIB</dd>
+            <dt>Jumlah barang</dt>
+            <dd className="text-right">{detail.items}</dd>
+            <dt>Total</dt>
+            <dd className="text-right font-semibold">{rupiah(detail.total)}</dd>
+            <dt>Status</dt>
+            <dd className="text-right">
+              <Badge className={statusColors[detail.status]}>
+                {detail.status}
+              </Badge>
+            </dd>
+          </dl>
+        )}
+        <form method="dialog">
+          <Button type="submit" variant="outline">
+            Tutup ringkasan
+          </Button>
+        </form>
+      </dialog>
       <PickupPreview
         dialog={dialog}
         code={pickupCode}

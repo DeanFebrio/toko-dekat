@@ -37,7 +37,7 @@ export function AdminShell({
         <div className="space-y-6">
           <div className="space-y-1 px-3 py-1">
             <Link
-              href="/admin/pesanan"
+              href={nav[0].href}
               className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight"
             >
               TokoDekat

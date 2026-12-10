@@ -8,7 +8,7 @@ const warung: Store = {
   category: "warung",
   hours_label: "08.00–20.00",
   accepts_orders: true,
-  photo: null,
+  photo: "/pratinjau/warung.webp",
 };
 const pakaian: Store = {
   id: "pakaian",
@@ -17,7 +17,7 @@ const pakaian: Store = {
   category: "pakaian",
   hours_label: "10.00–19.00",
   accepts_orders: true,
-  photo: null,
+  photo: "/pratinjau/toko-kain.webp",
 };
 const kuliner: Store = {
   id: "kuliner",
@@ -26,7 +26,7 @@ const kuliner: Store = {
   category: "kuliner",
   hours_label: "09.00–21.00",
   accepts_orders: true,
-  photo: null,
+  photo: "/pratinjau/kedai.webp",
 };
 
 export const catalogFixture: Catalog = {
@@ -38,7 +38,7 @@ export const catalogFixture: Catalog = {
       price_rupiah: 25000,
       store: warung,
       is_available: true,
-      photo: null,
+      photo: "/pratinjau/nasi-ayam.webp",
     },
     {
       slug: "teh-botol",
@@ -46,7 +46,7 @@ export const catalogFixture: Catalog = {
       price_rupiah: 5000,
       store: warung,
       is_available: true,
-      photo: null,
+      photo: "/pratinjau/teh-botol.webp",
     },
     {
       slug: "kaus-katun",
@@ -54,7 +54,7 @@ export const catalogFixture: Catalog = {
       price_rupiah: 79000,
       store: pakaian,
       is_available: true,
-      photo: null,
+      photo: "/pratinjau/kaus.webp",
     },
     {
       slug: "es-kopi-susu",
@@ -62,7 +62,7 @@ export const catalogFixture: Catalog = {
       price_rupiah: 18000,
       store: kuliner,
       is_available: true,
-      photo: null,
+      photo: "/pratinjau/es-kopi.webp",
     },
   ],
 };
