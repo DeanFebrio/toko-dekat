@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { categories, type Catalog, type Category } from "../_lib/catalog";
+import type { Catalog, Category } from "../_lib/catalog";
 import { ProductGrid, StoreCard } from "./catalog-cards";
-
-const labels = Object.entries(categories) as [Category, string][];
+import { CategoryFilter } from "./category-filter";
 
 export function CatalogList({
   catalog,
@@ -21,7 +19,6 @@ export function CatalogList({
     ...catalog.stores.map((store) => store.category),
     ...catalog.products.map((product) => product.store.category),
   ]);
-  const filters = labels.filter(([value]) => used.has(value));
   const stores = catalog.stores.filter(
     (store) => !category || store.category === category,
   );
@@ -31,34 +28,7 @@ export function CatalogList({
 
   return (
     <div className="grid min-w-0 gap-6">
-      {filters.length > 1 && (
-        <div
-          role="group"
-          aria-label="Filter kategori"
-          className="flex flex-wrap gap-2"
-        >
-          <Button
-            variant="filter"
-            size="sm"
-            aria-pressed={!category}
-            onClick={() => setCategory("")}
-          >
-            Semua
-          </Button>
-          {filters.map(([value, label]) => (
-            <Button
-              key={value}
-              variant="filter"
-              size="sm"
-              aria-label={label}
-              aria-pressed={value === category}
-              onClick={() => setCategory(value)}
-            >
-              {value === "warung" ? "Warung" : label}
-            </Button>
-          ))}
-        </div>
-      )}
+      <CategoryFilter used={used} value={category} onChange={setCategory} />
       <p className="sr-only" role="status">
         {stores.length} toko dan {products.length} produk ditampilkan.
       </p>

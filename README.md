@@ -13,14 +13,15 @@ pnpm dev
 
 Buka [http://localhost:3000](http://localhost:3000), atau gunakan alamat yang ditampilkan Next.js di terminal jika port 3000 sedang dipakai.
 
-| Halaman           | URL                                           | Yang bisa dicoba                                                                                                         |
-| ----------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Jelajahi          | `/`                                           | Katalog toko dan produk, dengan filter kategori. Tanpa konfigurasi Supabase, mode pengembangan memakai data contoh.      |
-| Pencarian         | `/cari?q=kopi`                                | Pencarian nama toko dan produk.                                                                                          |
-| Toko              | `/toko/warung-sumber-rejeki`                  | Jam buka, alamat pengambilan, dan katalog satu toko.                                                                     |
-| Produk            | `/toko/warung-sumber-rejeki/produk/teh-botol` | Harga, ketersediaan, dan toko penjual. Keranjang dan pemesanan masih disiapkan.                                          |
-| Pratinjau antrean | `/admin/pratinjau/pesanan`                    | Pencarian kode, filter status, pengurutan, dan simulasi QR. Perubahan hanya berlaku selama pratinjau dan tidak disimpan. |
-| Area admin        | `/admin/pesanan`                              | Pemeriksaan sesi dan keanggotaan toko. Form masuk dan penyimpanan pesanan masih disiapkan.                               |
+| Halaman           | URL                                           | Yang bisa dicoba                                                                                                                           |
+| ----------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Jelajahi          | `/`                                           | Katalog toko dan produk, dengan filter kategori. Tanpa konfigurasi Supabase, mode pengembangan memakai data contoh.                        |
+| Peta              | `/peta`                                       | Pin dan daftar toko, filter kategori, dan ringkasan toko. Memakai OpenStreetMap, tanpa API key. Titik toko contoh bukan lokasi sebenarnya. |
+| Pencarian         | `/cari?q=kopi`                                | Pencarian nama toko dan produk.                                                                                                            |
+| Toko              | `/toko/warung-sumber-rejeki`                  | Jam buka, alamat pengambilan, dan katalog satu toko.                                                                                       |
+| Produk            | `/toko/warung-sumber-rejeki/produk/teh-botol` | Harga, ketersediaan, dan toko penjual. Keranjang dan pemesanan masih disiapkan.                                                            |
+| Pratinjau antrean | `/admin/pratinjau/pesanan`                    | Pencarian kode, filter status, pengurutan, dan simulasi QR. Perubahan hanya berlaku selama pratinjau dan tidak disimpan.                   |
+| Area admin        | `/admin/pesanan`                              | Pemeriksaan sesi dan keanggotaan toko. Form masuk dan penyimpanan pesanan masih disiapkan.                                                 |
 
 ## Hubungkan Supabase lokal
 

@@ -22,7 +22,7 @@ export async function readCatalog(): Promise<Catalog | null> {
     supabase
       .from("stores")
       .select(
-        "id,slug,name,category,pickup_address,hours_label,accepts_orders,photo_path",
+        "id,slug,name,category,pickup_address,latitude,longitude,hours_label,accepts_orders,photo_path",
       )
       .eq("is_published", true)
       .order("name"),

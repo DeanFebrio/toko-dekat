@@ -5,7 +5,7 @@ import { SiteNav, type NavItem } from "@/components/shared/site-nav";
 
 const items: NavItem[] = [
   { href: "/", label: "Jelajahi", icon: "explore" },
-  { href: "/peta", label: "Peta", icon: "map", planned: true },
+  { href: "/peta", label: "Peta", icon: "map" },
   { href: "/pesanan", label: "Pesanan", icon: "receipt_long", planned: true },
   {
     href: "/keranjang",

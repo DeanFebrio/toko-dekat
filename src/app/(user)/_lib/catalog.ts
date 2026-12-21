@@ -12,6 +12,8 @@ export type Store = {
   name: string;
   category: Category;
   pickup_address: string;
+  latitude: number | null;
+  longitude: number | null;
   hours_label: string;
   accepts_orders: boolean;
   photo: string | null;
@@ -28,6 +30,12 @@ export type Product = {
 };
 
 export type Catalog = { stores: Store[]; products: Product[] };
+
+export function hasMapPoint(
+  store: Store,
+): store is Store & { latitude: number; longitude: number } {
+  return store.latitude !== null && store.longitude !== null;
+}
 
 function normalize(text: string) {
   return text

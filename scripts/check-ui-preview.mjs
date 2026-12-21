@@ -10,6 +10,7 @@ const pages = [
   "/cari?q=KATUN%20kaus",
   "/cari?q=kain",
   "/cari?q=tidakada",
+  "/peta?toko=toko-kain-sore",
   "/toko/tidak-ada",
   "/toko/toko-kain-sore/produk/teh-botol",
 ];
@@ -21,6 +22,7 @@ const [
   productSearch,
   storeSearch,
   emptySearch,
+  map,
   missingStore,
   foreignProduct,
 ] = await Promise.all(
@@ -55,6 +57,15 @@ assert.match(product, /Pemesanan lewat TokoDekat masih disiapkan/);
 assert.match(productSearch, /produk\/kaus-katun"/, "Any case and word order");
 assert.match(storeSearch, /href="\/toko\/toko-kain-sore"/);
 assert.match(emptySearch, /Belum ada yang cocok/);
+assert.match(
+  map,
+  /Jl\. Anggrek No\. 12, Kemanggisan/,
+  "List works without map",
+);
+assert.match(
+  map,
+  /<button[^>]*aria-pressed="true"[^>]*>(?:(?!<\/button>).)*Toko Kain Sore/s,
+);
 // The not-found text renders in the browser because the page streams first.
 const notFound = /<meta name="next-error" content="not-found"/;
 assert.match(missingStore, notFound);

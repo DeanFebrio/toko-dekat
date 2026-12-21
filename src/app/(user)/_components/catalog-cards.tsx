@@ -11,7 +11,7 @@ import {
   type Store,
 } from "../_lib/catalog";
 
-const categoryIcon: Record<Category, string> = {
+export const categoryIcon: Record<Category, string> = {
   kuliner: "restaurant",
   warung: "shopping_basket",
   pakaian: "checkroom",

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/shared/icon";
+import { buttonVariants } from "@/components/ui/button";
 import { Awning } from "../../_components/awning";
 import { Breadcrumb } from "../../_components/breadcrumb";
 import {
@@ -11,7 +14,7 @@ import {
   CatalogUnconnected,
   PreviewNotice,
 } from "../../_components/catalog-states";
-import { categories } from "../../_lib/catalog";
+import { categories, hasMapPoint } from "../../_lib/catalog";
 import { loadCatalog } from "../../_lib/load-catalog";
 
 type Props = { params: Promise<{ storeSlug: string }> };
@@ -92,6 +95,16 @@ export default async function StorePage({ params }: Props) {
               </dd>
             </div>
           </dl>
+          {hasMapPoint(store) && (
+            <div className="px-4 pb-4">
+              <Link
+                href={`/peta?toko=${store.slug}`}
+                className={buttonVariants({ variant: "outline" })}
+              >
+                <Icon name="map" className="text-[20px]!" /> Lihat di peta
+              </Link>
+            </div>
+          )}
           {!store.accepts_orders && (
             <p className="border-t border-border p-4 text-sm text-muted-foreground">
               Toko sedang tidak menerima pesanan. Katalog tetap bisa dilihat.
