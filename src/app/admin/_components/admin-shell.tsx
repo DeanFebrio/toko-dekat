@@ -33,9 +33,9 @@ export function AdminShell({
 
   return (
     <div className="flex min-h-dvh flex-col md:flex-row">
-      <aside className="flex shrink-0 flex-col justify-between gap-6 border-b border-border bg-card p-4 md:sticky md:top-0 md:h-dvh md:w-56 md:border-r md:border-b-0">
-        <div className="space-y-6">
-          <div className="space-y-1 px-3 py-1">
+      <aside className="flex shrink-0 flex-col justify-between gap-6 border-b border-border bg-card px-4 py-2 md:sticky md:top-0 md:h-dvh md:w-56 md:border-r md:border-b-0 md:py-4">
+        <div className="space-y-2 md:space-y-6">
+          <div className="flex items-center justify-between gap-3 md:block md:space-y-1 md:px-3 md:py-1">
             <Link
               href={nav[0].href}
               className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight"
@@ -47,7 +47,7 @@ export function AdminShell({
           <SiteNav items={nav} admin />
         </div>
         {preview && (
-          <div className="rounded-control border border-border bg-background p-3 text-xs">
+          <div className="hidden rounded-control border border-border bg-background p-3 text-xs md:block">
             <p className="font-semibold">Jam operasional</p>
             <p className="mt-1 text-muted-foreground tabular-nums">
               Buka · 08.00–20.00 WIB
