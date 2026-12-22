@@ -24,7 +24,10 @@ export function SiteNav({
   return (
     <nav
       aria-label={admin ? "Navigasi admin" : "Navigasi utama"}
-      className={admin ? "grid gap-1" : "grid grid-cols-4 gap-1 md:flex"}
+      className={cn(
+        "grid gap-1",
+        admin ? "grid-cols-3 md:grid-cols-1" : "grid-cols-4 md:flex",
+      )}
     >
       {items.map(({ href, label, icon, planned }) => {
         const active =
@@ -36,10 +39,8 @@ export function SiteNav({
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-12 items-center gap-1 rounded-control px-2 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:bg-border md:flex-row md:gap-2 md:px-3",
-              admin
-                ? "gap-3 px-3 text-sm"
-                : "flex-col justify-center text-center",
+              "flex min-h-12 flex-col items-center justify-center gap-1 rounded-control px-2 py-1 text-center text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:bg-border md:flex-row md:gap-2 md:px-3",
+              admin && "md:justify-start md:gap-3 md:text-left md:text-sm",
               active &&
                 "bg-accent font-bold text-map hover:bg-accent hover:text-map",
             )}
