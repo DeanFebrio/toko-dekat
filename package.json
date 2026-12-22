@@ -12,7 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build",
     "format:check": "prettier --check .",
-    "check:supabase": "pnpm dlx supabase@3.5.0 test db"
+    "check:supabase": "supabase test db"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
@@ -37,6 +37,7 @@
     "eslint": "^9.39.0",
     "eslint-config-next": "16.5.1",
     "prettier": "^3.6.0",
+    "supabase": "^3.7.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }
