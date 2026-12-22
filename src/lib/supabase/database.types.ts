@@ -9,6 +9,112 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      order_items: {
+        Row: {
+          id: string;
+          name: string;
+          order_id: string;
+          price_rupiah: number;
+          product_id: string | null;
+          quantity: number;
+          variant: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          name: string;
+          order_id: string;
+          price_rupiah: number;
+          product_id?: string | null;
+          quantity: number;
+          variant?: string | null;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          order_id?: string;
+          price_rupiah?: number;
+          product_id?: string | null;
+          quantity?: number;
+          variant?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      orders: {
+        Row: {
+          buyer_id: string;
+          cancel_reason: string | null;
+          cancelled_at: string | null;
+          cancelled_by: string | null;
+          code: string;
+          created_at: string;
+          id: string;
+          payment_expires_at: string | null;
+          picked_up_at: string | null;
+          pickup_address: string;
+          status: string;
+          store_id: string;
+          store_name: string;
+          total_rupiah: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          buyer_id: string;
+          cancel_reason?: string | null;
+          cancelled_at?: string | null;
+          cancelled_by?: string | null;
+          code?: string;
+          created_at?: string;
+          id?: string;
+          payment_expires_at?: string | null;
+          picked_up_at?: string | null;
+          pickup_address: string;
+          status?: string;
+          store_id: string;
+          store_name: string;
+          total_rupiah: number;
+        };
+        Update: {
+          buyer_id?: string;
+          cancel_reason?: string | null;
+          cancelled_at?: string | null;
+          cancelled_by?: string | null;
+          code?: string;
+          created_at?: string;
+          id?: string;
+          payment_expires_at?: string | null;
+          picked_up_at?: string | null;
+          pickup_address?: string;
+          status?: string;
+          store_id?: string;
+          store_name?: string;
+          total_rupiah?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "orders_store_id_fkey";
+            columns: ["store_id"];
+            isOneToOne: false;
+            referencedRelation: "stores";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       products: {
         Row: {
           description: string;

@@ -11,6 +11,7 @@ insert into public.store_members (store_id, user_id, role) values
   ('10000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000002', 'owner');
 
 update public.stores set photo_path = slug || '.jpg';
+update public.products set photo_path = null; -- foto seed tidak ikut dihitung
 insert into storage.objects (bucket_id, name) values
   ('catalog', 'warung-sumber-rejeki.jpg'), ('catalog', 'contoh-draf.jpg');
 

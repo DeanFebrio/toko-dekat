@@ -13,3 +13,9 @@ sql_paths = ["./seed.sql"]
 
 [auth]
 site_url = "http://localhost:3000"
+
+# Foto contoh lokal. Nama objek sama dengan nama file, misalnya `warung.webp`.
+# Kredit foto: public/licenses/catalog-preview.txt
+[storage.buckets.catalog]
+public = false
+objects_path = "../public/pratinjau"

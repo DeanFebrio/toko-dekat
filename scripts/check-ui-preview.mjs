@@ -13,6 +13,8 @@ const pages = [
   "/peta?toko=toko-kain-sore",
   "/toko/tidak-ada",
   "/toko/toko-kain-sore/produk/teh-botol",
+  "/pesanan",
+  "/pesanan/TD-2043",
 ];
 const [
   home,
@@ -25,6 +27,8 @@ const [
   map,
   missingStore,
   foreignProduct,
+  buyerOrders,
+  buyerOrder,
 ] = await Promise.all(
   pages.map(async (path) => {
     const response = await fetch(new URL(path, base));
@@ -48,6 +52,12 @@ assert.match(
   /<tbody>\s*<tr[^>]*>\s*<td[^>]*>[^<]*<button[^>]*>TD-1026<\/button>/,
 );
 assert.match(orders, /Validasi QR TD-1024/);
+assert.match(
+  buyerOrders,
+  /Berjalan(?:<!-- -->)? \((?:<!-- -->)?3(?:<!-- -->)?\)/,
+);
+assert.match(buyerOrders, /href="\/pesanan\/TD-2045"/);
+assert.match(buyerOrder, /QR pengambilan untuk TD-2043/);
 
 assert.match(store, /Jl\. Anggrek No\. 12, Kemanggisan/);
 assert.match(store, /href="\/toko\/warung-sumber-rejeki\/produk\/teh-botol"/);
@@ -71,4 +81,4 @@ const notFound = /<meta name="next-error" content="not-found"/;
 assert.match(missingStore, notFound);
 assert.match(foreignProduct, notFound, "Product under another store");
 
-console.log("Pratinjau katalog, pencarian, dan antrean lulus.");
+console.log("Pratinjau katalog, pencarian, antrean, dan pesanan lulus.");
