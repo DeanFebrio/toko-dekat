@@ -5,7 +5,7 @@ import { SiteNav, type NavItem } from "@/components/shared/site-nav";
 
 const items: NavItem[] = [
   { href: "/", label: "Jelajahi", icon: "explore" },
-  { href: "/peta", label: "Peta", icon: "map", planned: true },
+  { href: "/peta", label: "Peta", icon: "map" },
   { href: "/pesanan", label: "Pesanan", icon: "receipt_long" },
   {
     href: "/keranjang",
@@ -32,7 +32,7 @@ export default function BuyerLayout({ children }: { children: ReactNode }) {
           <div className="hidden md:block">
             <SiteNav items={items} />
           </div>
-          <span className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-chip bg-accent px-3 text-xs font-semibold">
+          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-muted-foreground">
             <Icon name="location_on" className="text-[18px]! text-map" />{" "}
             Kemanggisan
           </span>

@@ -51,6 +51,20 @@
   }
 }
 
+/* Leaflet ships its own font and 30px zoom controls. Its stylesheet loads
+   later, so the class is doubled to win. */
+.leaflet-container.leaflet-container {
+  font: inherit;
+}
+
+.leaflet-container.leaflet-container .leaflet-bar a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+}
+
 @layer base {
   body {
     @apply min-h-dvh bg-background font-sans text-foreground antialiased;

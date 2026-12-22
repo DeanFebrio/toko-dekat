@@ -13,13 +13,17 @@ pnpm dev
 
 Buka [http://localhost:3000](http://localhost:3000), atau gunakan alamat yang ditampilkan Next.js di terminal jika port 3000 sedang dipakai.
 
-| Halaman           | URL                        | Yang bisa dicoba                                                                                                                                                                     |
-| ----------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Jelajahi          | `/`                        | Katalog toko dan produk, dengan filter kategori. Tanpa konfigurasi Supabase, mode pengembangan memakai data contoh.                                                                  |
-| Masuk             | `/masuk`                   | Masuk, buat akun, dan keluar dengan email dan kata sandi. Membutuhkan Supabase.                                                                                                      |
-| Pesanan saya      | `/pesanan`                 | Daftar pesanan berjalan dan riwayat, detail status, rincian barang, dan QR pengambilan. Dengan Supabase, pembeli perlu masuk. Tanpa Supabase, mode pengembangan memakai data contoh. |
-| Pratinjau antrean | `/admin/pratinjau/pesanan` | Pencarian kode, filter status, pengurutan, dan simulasi QR. Perubahan hanya berlaku selama pratinjau dan tidak disimpan.                                                             |
-| Area admin        | `/admin/pesanan`           | Pemeriksaan sesi dan keanggotaan toko. Form masuk dan penyimpanan pesanan masih disiapkan.                                                                                           |
+| Halaman           | URL                                           | Yang bisa dicoba                                                                                                                                                                     |
+| ----------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Jelajahi          | `/`                                           | Katalog toko dan produk, dengan filter kategori. Tanpa konfigurasi Supabase, mode pengembangan memakai data contoh.                                                                  |
+| Peta              | `/peta`                                       | Pin dan daftar toko, filter kategori, dan ringkasan toko. Memakai OpenStreetMap, tanpa API key. Titik toko contoh bukan lokasi sebenarnya.                                           |
+| Pencarian         | `/cari?q=kopi`                                | Pencarian nama toko dan produk.                                                                                                                                                      |
+| Toko              | `/toko/warung-sumber-rejeki`                  | Jam buka, alamat pengambilan, dan katalog satu toko.                                                                                                                                 |
+| Produk            | `/toko/warung-sumber-rejeki/produk/teh-botol` | Harga, ketersediaan, dan toko penjual. Keranjang dan pemesanan masih disiapkan.                                                                                                      |
+| Masuk             | `/masuk`                                      | Masuk, buat akun, dan keluar dengan email dan kata sandi. Membutuhkan Supabase.                                                                                                      |
+| Pesanan saya      | `/pesanan`                                    | Daftar pesanan berjalan dan riwayat, detail status, rincian barang, dan QR pengambilan. Dengan Supabase, pembeli perlu masuk. Tanpa Supabase, mode pengembangan memakai data contoh. |
+| Pratinjau antrean | `/admin/pratinjau/pesanan`                    | Pencarian kode, filter status, pengurutan, dan simulasi QR. Perubahan hanya berlaku selama pratinjau dan tidak disimpan.                                                             |
+| Area admin        | `/admin/pesanan`                              | Pemeriksaan sesi dan keanggotaan toko. Form masuk dan penyimpanan pesanan masih disiapkan.                                                                                           |
 
 ## Hubungkan Supabase lokal
 
@@ -55,3 +59,5 @@ pnpm build
 ```
 
 Jalankan `pnpm check:supabase` saat Supabase lokal aktif untuk menguji kebijakan akses katalog. Untuk mencoba hasil build, hentikan server pengembangan lalu jalankan `pnpm exec next start`. Pratinjau antrean tersedia hanya dalam mode pengembangan.
+
+Saat `pnpm dev` berjalan dengan data contoh, jalankan `node scripts/check-ui-preview.mjs http://localhost:3000` untuk memeriksa halaman katalog dan antrean.

@@ -21,12 +21,16 @@ export async function readCatalog(): Promise<Catalog | null> {
   const [stores, products] = await Promise.all([
     supabase
       .from("stores")
-      .select("id,slug,name,category,hours_label,accepts_orders,photo_path")
+      .select(
+        "id,slug,name,category,pickup_address,latitude,longitude,hours_label,accepts_orders,photo_path",
+      )
       .eq("is_published", true)
       .order("name"),
     supabase
       .from("products")
-      .select("store_id,slug,name,price_rupiah,is_available,photo_path")
+      .select(
+        "store_id,slug,name,description,price_rupiah,is_available,photo_path",
+      )
       .eq("is_published", true)
       .order("name"),
   ]);
